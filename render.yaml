@@ -25,7 +25,16 @@ services:
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: "60"
       - key: FRONTEND_URL
-        value: https://aurelia-frontend.onrender.com
+        fromService:
+          type: web
+          name: aurelia-frontend
+          property: host
+      - key: SEED_ADMIN_NAME
+        value: Devika Rao
+      - key: SEED_ADMIN_EMAIL
+        value: admin@aurelia.in
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
 
   - type: web
     name: aurelia-frontend
@@ -40,5 +49,8 @@ services:
     envVars:
       - key: VITE_USE_MOCK_API
         value: "false"
-      - key: VITE_API_BASE_URL
-        value: https://aurelia-backend.onrender.com/api/v1
+      - key: VITE_BACKEND_HOST
+        fromService:
+          type: web
+          name: aurelia-backend
+          property: host
