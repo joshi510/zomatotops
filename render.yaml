@@ -1,0 +1,44 @@
+databases:
+  - name: jewellery-shop-db
+    databaseName: jewellery_shop_db
+    user: aurelia
+    plan: free
+
+services:
+  - type: web
+    name: aurelia-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && python scripts/seed.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        fromDatabase:
+          name: jewellery-shop-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: FRONTEND_URL
+        value: https://aurelia-frontend.onrender.com
+
+  - type: web
+    name: aurelia-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_USE_MOCK_API
+        value: "false"
+      - key: VITE_API_BASE_URL
+        value: https://aurelia-backend.onrender.com/api/v1

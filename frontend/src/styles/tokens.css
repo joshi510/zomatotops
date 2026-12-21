@@ -1,0 +1,18 @@
+:root {
+  --color-primary: #111827;
+  --color-primary-hover: #1f2937;
+  --color-accent: #b47b2b;
+  --color-accent-hover: #96631e;
+  --color-accent-soft: #f7efe2;
+
+  --color-bg-canvas: #fafaf9;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f4f4f5;
+
+  --color-text-primary: #18181b;
+  --color-text-secondary: #52525b;
+  --color-text-muted: #71717a;
+
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+}
