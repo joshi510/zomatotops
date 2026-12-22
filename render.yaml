@@ -1,9 +1,3 @@
-databases:
-  - name: jewellery-shop-db
-    databaseName: jewellery_shop_db
-    user: aurelia
-    plan: free
-
 services:
   - type: web
     name: aurelia-backend
@@ -11,15 +5,11 @@ services:
     plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
-    startCommand: alembic upgrade head && python scripts/seed.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
-      - key: DATABASE_URL
-        fromDatabase:
-          name: jewellery-shop-db
-          property: connectionString
       - key: SECRET_KEY
         generateValue: true
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
@@ -29,12 +19,6 @@ services:
           type: web
           name: aurelia-frontend
           property: host
-      - key: SEED_ADMIN_NAME
-        value: Devika Rao
-      - key: SEED_ADMIN_EMAIL
-        value: admin@aurelia.in
-      - key: SEED_ADMIN_PASSWORD
-        sync: false
 
   - type: web
     name: aurelia-frontend
@@ -48,7 +32,7 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_USE_MOCK_API
-        value: "false"
+        value: "true"
       - key: VITE_BACKEND_HOST
         fromService:
           type: web

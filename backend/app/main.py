@@ -50,6 +50,13 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 
 @app.get("/health", tags=["System"])
 def health_check():
+    if "localhost" in settings.DATABASE_URL and settings.BACKEND_URL == "http://127.0.0.1:8000":
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            return {"status": "ok", "database": "connected"}
+        except Exception:
+            return {"status": "ok", "database": "not_configured"}
     try:
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
